@@ -1,0 +1,97 @@
+export const mockOrders = [
+  {
+    _id: "6a9c4094373e42c3a0cbfed9",
+    user: "6a8b1b160139dcbb7046d9f4",
+    cartItems: [
+      {
+        product: {
+          _id: "p101",
+          title: "حذاء رياضي Running Pro",
+          image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150",
+          color: "أحمر / أسود",
+          size: "42",
+        },
+        price: 695,
+        quantity: 1,
+      },
+    ],
+    taxPrice: 0,
+    shippingPrice: 0,
+    shippingAddress: {
+      details: "شارع الجيش - Abu Kabir",
+      phone: "01012345678",
+      city: "الشرقية",
+      postalCode: "44661",
+    },
+    totalOrderPrice: 695,
+    status: "delivered", // placed | processing | shipped | delivered | cancelled
+    paymentMethodType: "cash",
+    isPaid: true,
+    isDelivered: true,
+    createdAt: "2026-09-05T16:17:24.869Z",
+    updatedAt: "2026-09-06T09:48:01.556Z",
+    paidAt: "2026-09-06T09:45:48.533Z",
+    deliveredAt: "2026-09-06T09:48:01.554Z",
+  },
+  {
+    _id: "6a9c4094373e42c3a0cbfe99",
+    user: "6a8b1b160139dcbb7046d9f4",
+    cartItems: [
+      {
+        product: {
+          _id: "p102",
+          title: "تيشيرت قطن أوفرسايز",
+          image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=150",
+          color: "أسود",
+          size: "L",
+        },
+        price: 350,
+        quantity: 2,
+      },
+    ],
+    taxPrice: 0,
+    shippingPrice: 40,
+    shippingAddress: {
+      details: "شارع التحرير",
+      phone: "01012345678",
+      city: "القاهرة",
+    },
+    totalOrderPrice: 740,
+    status: "shipped",
+    paymentMethodType: "card",
+    isPaid: true,
+    isDelivered: false,
+    createdAt: "2026-09-14T10:30:00.000Z",
+    updatedAt: "2026-09-15T12:00:00.000Z",
+  },
+  {
+    _id: "6a9c4094373e42c3a0cbfe55",
+    user: "6a8b1b160139dcbb7046d9f4",
+    cartItems: [
+      {
+        product: {
+          _id: "p103",
+          title: "ساعة يد كلاسيك",
+          image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=150",
+          color: "فضي",
+        },
+        price: 1200,
+        quantity: 1,
+      },
+    ],
+    taxPrice: 0,
+    shippingPrice: 0,
+    shippingAddress: {
+      details: "حي الزهور",
+      phone: "01012345678",
+      city: "الزقازيق",
+    },
+    totalOrderPrice: 1200,
+    status: "cancelled",
+    paymentMethodType: "cash",
+    isPaid: false,
+    isDelivered: false,
+    createdAt: "2026-09-10T08:15:00.000Z",
+    updatedAt: "2026-09-10T11:20:00.000Z",
+  },
+];
