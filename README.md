@@ -128,12 +128,13 @@ The API base URL must include the backend origin only. Frontend requests normall
 
 Credentials are enabled with `withCredentials: true`, allowing the Axios client to send the backend authentication cookie.
 
-For deployment, update the `baseURL` value in `src/Api/baseURL.js` to the deployed backend URL, for example:
+For deployment, create or update `frontend/.env` and set `VITE_BASE_URL` to the deployed backend origin:
 
-```javascript
-baseURL: "https://your-api-domain.example",
-withCredentials: true,
+```dotenv
+VITE_BASE_URL=https://your-api-domain.example
 ```
+
+Restart the Vite development server after changing environment variables. Only variables prefixed with `VITE_` are exposed to the browser.
 
 The deployed frontend and backend must use compatible CORS and cookie settings. Authentication cookies require the correct `Secure`, `SameSite`, and cross-origin configuration for production.
 
