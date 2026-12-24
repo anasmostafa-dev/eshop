@@ -244,8 +244,14 @@ const ProductModalHook = ({ initialData, isOpen, onClose }) => {
       // append inputs to dataPayload
       Object.keys(formData).forEach((key) => {
         if (key === "subcategory") {
-          formData.subcategory.forEach((subId) => {
-            dataPayload.append("subcategory", subId);
+          const normalizedSubs = Array.isArray(formData.subcategory)
+            ? formData.subcategory
+            : formData.subcategory
+              ? [formData.subcategory]
+              : [];
+
+          normalizedSubs.forEach((subId) => {
+            dataPayload.append("subcategory[]", subId);
           });
         } else if (formData[key] !== "" && formData[key] !== null) {
           dataPayload.append(key, formData[key]);
