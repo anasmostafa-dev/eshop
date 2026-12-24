@@ -3,6 +3,10 @@ import { useState, useEffect } from "react";
 import { X, User, Mail, Lock, Shield, Phone } from "lucide-react";
 
 const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
+  const [image, setImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(
+    selectedUser?.image || null,
+  );
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -13,6 +17,8 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
 
   useEffect(() => {
     if (selectedUser) {
+      setImage(null);
+      setImagePreview(selectedUser.image || null);
       setFormData({
         name: selectedUser.name || "",
         email: selectedUser.email || "",
@@ -21,6 +27,8 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
         phone: selectedUser.phone || "",
       });
     } else {
+      setImage(null);
+      setImagePreview(null);
       setFormData({
         name: "",
         email: "",
@@ -33,6 +41,13 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
 
   if (!isOpen) return null;
 
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImage(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -42,6 +57,7 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
         role: formData.role,
         phone: formData.phone.trim(),
       };
+      if (image instanceof File) payload.image = image;
 
       const nextEmail = formData.email.trim().toLowerCase();
       const prevEmail = String(selectedUser.email || "")
@@ -59,6 +75,7 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
         name: formData.name.trim(),
         email: formData.email.trim().toLowerCase(),
         passwordConfirm: formData.password,
+        ...(image instanceof File ? { image } : {}),
       });
     }
   };
@@ -81,6 +98,29 @@ const UserModal = ({ isOpen, onClose, onSubmit, selectedUser }) => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="صورة المستخدم"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <User className="w-full h-full p-4 text-gray-400" />
+              )}
+            </div>
+            <label className="cursor-pointer px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition-all">
+              اختيار الصورة
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageChange}
+              />
+            </label>
+          </div>
+
           {/* Name */}
           <div>
             <label className="block text-xs font-semibold text-gray-600 mb-1">

@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { X, User, Phone, Mail, Save } from "lucide-react";
 
 const EditProfile = ({ isOpen, onClose, userData, onSave, isLoading }) => {
+  const [image, setImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(userData?.image || null);
   const [formData, setFormData] = useState({
     name: userData?.name || "",
     email: userData?.email || "",
@@ -11,6 +13,8 @@ const EditProfile = ({ isOpen, onClose, userData, onSave, isLoading }) => {
 
   useEffect(() => {
     if (isOpen && userData) {
+      setImage(null);
+      setImagePreview(userData.image || null);
       setFormData({
         name: userData?.name || "",
         email: userData?.email || "",
@@ -26,9 +30,17 @@ const EditProfile = ({ isOpen, onClose, userData, onSave, isLoading }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setImage(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await onSave(formData);
+    await onSave(formData, image);
   };
 
   return (
@@ -51,6 +63,29 @@ const EditProfile = ({ isOpen, onClose, userData, onSave, isLoading }) => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-100 border border-slate-200">
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="صورة المستخدم"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <User className="w-full h-full p-4 text-slate-400" />
+              )}
+            </div>
+            <label className="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
+              تغيير الصورة
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageChange}
+              />
+            </label>
+          </div>
+
           {/* الاسم الكامل */}
           <div>
             <label className="block text-xs font-extrabold text-slate-700 mb-1.5">

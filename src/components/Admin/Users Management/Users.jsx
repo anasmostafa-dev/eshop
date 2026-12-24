@@ -70,9 +70,7 @@ const Users = () => {
         ...user,
         id: user._id,
         status: user.isActive === false ? "banned" : "active",
-        avatar: user.image
-          ? `http://localhost:8000/uploads/users/${user.image}`
-          : undefined,
+        avatar: user.image || undefined,
         lastLogin: user.updatedAt
           ? new Date(user.updatedAt).toISOString().split("T")[0]
           : "",
@@ -136,15 +134,23 @@ const Users = () => {
   };
 
   const handleSaveUser = (formData) => {
+    const payload =
+      formData.image instanceof File
+        ? (() => {
+            const data = new FormData();
+            Object.entries(formData).forEach(([key, value]) => {
+              if (value !== "" && value !== null && value !== undefined) {
+                data.append(key, value);
+              }
+            });
+            return data;
+          })()
+        : formData;
+
     if (selectedUser) {
-      dispatch(updateUser(selectedUser.id, formData));
+      dispatch(updateUser(selectedUser.id, payload));
     } else {
-      dispatch(
-        createUser({
-          ...formData,
-          passwordConfirm: formData.password,
-        }),
-      );
+      dispatch(createUser(payload));
     }
   };
 

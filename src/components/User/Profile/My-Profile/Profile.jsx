@@ -49,22 +49,31 @@ export const Profile = () => {
   }, [updateProfile, dispatch]);
 
   // حفظ تعديلات البيانات
-  const handleSaveProfile = async (updatedFields) => {
-    const payload = {};
+  const handleSaveProfile = async (updatedFields, image) => {
+    const payload = new FormData();
+    let hasChanges = false;
 
     if (updatedFields.name && updatedFields.name !== userData?.name) {
-      payload.name = updatedFields.name;
+      payload.append("name", updatedFields.name);
+      hasChanges = true;
     }
 
     if (updatedFields.email && updatedFields.email !== userData?.email) {
-      payload.email = updatedFields.email;
+      payload.append("email", updatedFields.email);
+      hasChanges = true;
     }
 
     if (updatedFields.phone && updatedFields.phone !== userData?.phone) {
-      payload.phone = updatedFields.phone;
+      payload.append("phone", updatedFields.phone);
+      hasChanges = true;
     }
 
-    if (Object.keys(payload).length === 0) {
+    if (image instanceof File) {
+      payload.append("image", image);
+      hasChanges = true;
+    }
+
+    if (!hasChanges) {
       setIsEditModalOpen(false);
       return;
     }
