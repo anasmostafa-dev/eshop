@@ -88,18 +88,16 @@ const authReducer = (state = initial, action) => {
       };
 
     case GET_LOGGED_USER: {
-      const payload = action.payload;
-      const rawMessage = payload?.message || "";
-      const statusCode = payload?.statusCode || payload?.error?.statusCode;
-      const extracted = extractUser(payload);
+      const rawMessage = action.payload?.message || "";
+
+      const statusCode =
+        action.payload?.statusCode || action.payload?.error?.statusCode;
 
       const deactivatedMsg =
         statusCode === 401 || rawMessage.toLowerCase().includes("deactivated");
-
       return {
         ...state,
-        // لو فشل التحقق مؤقتاً ومفيش user جديد، احتفظ باللي موجود أو خليه null لو مفيش أصلاً
-        user: extracted ?? state.user,
+        user: extractUser(action.payload),
         isAccountDeactivated: Boolean(deactivatedMsg),
         isAuthChecked: true,
         loading: false,
