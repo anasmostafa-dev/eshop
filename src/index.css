@@ -140,6 +140,10 @@
   animation: fadeSlideUp 0.35s ease-out forwards;
 }
 
+.notranslate {
+  translate: no;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
