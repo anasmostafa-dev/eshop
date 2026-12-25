@@ -100,9 +100,7 @@ export const getAllProducts =
       dispatch({
         type: GET_ALL_PRODUCTS_ERROR,
         payload:
-          err?.response?.data?.message ||
-          err?.message ||
-          "تعذر تحميل المنتجات",
+          err?.response?.data?.message || err?.message || "تعذر تحميل المنتجات",
         meta: { requestId },
       });
     }
@@ -246,7 +244,7 @@ export const getMenClothesProducts = () => async (dispatch) => {
   });
   try {
     const res = await useFetchData(
-      "/api/v1/products?category=6aaedeb7581e435c6e15b2a1&limit=12",
+      "/api/v1/products?category=6b2e57fbe0d9d0d5741f91b4&limit=12",
     );
     dispatch({
       type: GET_MEN_CLOTHES,
@@ -274,7 +272,7 @@ export const getWomenClothesProducts = () => async (dispatch) => {
   });
   try {
     const res = await useFetchData(
-      `/api/v1/products?category=6aaede2b581e435c6e15b29e&limit=12`,
+      `/api/v1/products?category=6b2e57e3e0d9d0d5741f91b3&limit=12`,
     );
     dispatch({
       type: GET_WOMEN_CLOTHES,
@@ -302,7 +300,7 @@ export const getChildClothesProducts = () => async (dispatch) => {
   });
   try {
     const res = await useFetchData(
-      `/api/v1/products?category=6ac25f73716516640e587ecf&limit=12`,
+      `/api/v1/products?category=6b2e57cce0d9d0d5741f91b2&limit=12`,
     );
     dispatch({
       type: GET_CHILD_CLOTHES,
@@ -331,12 +329,13 @@ export const createProduct = (formData) => async (dispatch) => {
     dispatch({
       type: CREATE_PRODUCT,
       payload: res,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     dispatch({
       type: GET_ERROR,
       payload: "ERROR" + err.response,
+      loading: false,
     });
     throw err;
   }
@@ -349,13 +348,14 @@ export const updateProduct = (formData, id) => async (dispatch) => {
     dispatch({
       type: UPDATE_PRODUCT,
       payload: res,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     console.log(err);
     dispatch({
       type: GET_ERROR,
       payload: "ERROR" + err,
+      loading: false,
     });
     throw err;
   }
@@ -369,12 +369,13 @@ export const deleteProduct = (id) => async (dispatch) => {
     dispatch({
       type: DELETE_PRODUCT,
       payload: id,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     dispatch({
       type: GET_ERROR,
       payload: "ERROR" + err,
+      loading: false,
     });
     throw err;
   }
