@@ -327,7 +327,11 @@ export default function NavBarLogin() {
                     <span>عربة التسوق</span>
                   </div>
                   <span className="bg-amber-500 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">
-                    4
+                    {totalQuantity > 0 && (
+                      <span className="absolute -top-1.5 -left-2 bg-amber-500 text-slate-950 text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-xs">
+                        {totalQuantity}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </div>
