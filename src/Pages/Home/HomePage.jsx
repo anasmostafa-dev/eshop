@@ -56,7 +56,7 @@ export default function HomePage() {
           loading={loadingByType.products}
           path="/products"
         />
-        <PromoBanner image="/1173.avif" link="/products/?category=6aaedde0581e435c6e15b29d" />
+        <PromoBanner image="/1173.avif" link="/products/?category=6b2d603c301427158303c9dd" />
         <CardProductContainer
           title="الأكثر مبيعاً"
           btnTitle="شوف كله"

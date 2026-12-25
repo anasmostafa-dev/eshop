@@ -6,14 +6,14 @@ const banners = [
     image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800",
     title: "تخفيضات الكاميرات والإلكترونيات",
     subtitle: "خصم يصل إلى 40%",
-    link: "/products?category=6aaedde0581e435c6e15b29d",
+    link: "/products?category=6b2d603c301427158303c9dd",
   },
   {
     id: 2,
     image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800",
     title: "تشكيلة الأزياء الجديدة",
     subtitle: "أحدث الموديلات لهذا الموسم",
-    link: "/products?category=6aaede2b581e435c6e15b29e",
+    link: "/products?category=6b2e57e3e0d9d0d5741f91b3",
   },
 ];
 
