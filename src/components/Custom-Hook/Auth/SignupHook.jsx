@@ -79,7 +79,7 @@ const useAuth = () => {
       });
       toastIdRef.current = null;
       setIsSubmitted(false);
-      navigate("/");
+      navigate("/login");
     } else {
       const msg = signupRes?.errors?.[0]?.msg || "حدث خطأ أثناء إنشاء الحساب";
       setErrorMsg(msg);
