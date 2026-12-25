@@ -33,6 +33,7 @@ export default function NavBarLogin() {
     filteredProducts,
     isDropdownOpen,
     setIsDropdownOpen,
+    submitSearch,
   ] = NavbarSearchHook();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
@@ -89,7 +90,7 @@ export default function NavBarLogin() {
 
         {/* 2. حقل البحث للشاشات المتوسطة والكبيرة (Desktop) */}
         <div className="hidden md:block flex-1 max-w-2xl relative">
-          <div className="relative">
+          <form className="relative" onSubmit={submitSearch}>
             <input
               type="text"
               value={searchWord}
@@ -100,8 +101,14 @@ export default function NavBarLogin() {
               placeholder="ما الذي تبحث عنه؟"
               className="w-full bg-white text-slate-900 text-xs sm:text-sm py-2 px-4 pr-10 rounded-md focus:outline-none shadow-xs transition-all"
             />
-            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+            <button
+              type="submit"
+              aria-label="بحث"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+            >
+              <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </form>
 
           {/* Dropdown Suggestions */}
           {isDropdownOpen && filteredProducts.length > 0 && (
@@ -114,6 +121,7 @@ export default function NavBarLogin() {
                     setSearchWord(""); // مسح الكلمة
                     navigate(`/products/${product._id}`); // التوجيه لصفحة المنتج مباشرة عند الضغط
                   }}
+                  onMouseDown={(e) => e.preventDefault()}
                   className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-100 cursor-pointer transition-colors border-b border-slate-100 last:border-b-0"
                 >
                   <img
@@ -261,7 +269,7 @@ export default function NavBarLogin() {
               className="w-[280px] sm:w-[320px] font-sans p-0"
             >
               <SheetHeader className="p-4 border-b border-slate-100 text-right bg-slate-50">
-                <SheetTitle className="text-base font-black text-slate-900">
+                <SheetTitle className="text-base mt-5 font-black text-slate-900">
                   {userRes ? `أهلاً، ${userRes.name}` : "القائمة الرئيسية"}
                 </SheetTitle>
               </SheetHeader>
@@ -320,19 +328,17 @@ export default function NavBarLogin() {
 
                 <Link
                   to="/cart"
-                  className="flex items-center justify-between p-3 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="flex items-center gap-3 p-3 hover:bg-slate-100 rounded-lg transition-colors"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="relative">
                     <ShoppingCart className="w-4.5 h-4.5 text-slate-600" />
-                    <span>عربة التسوق</span>
-                  </div>
-                  <span className="bg-amber-500 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">
                     {totalQuantity > 0 && (
                       <span className="absolute -top-1.5 -left-2 bg-amber-500 text-slate-950 text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-black shadow-xs">
                         {totalQuantity}
                       </span>
                     )}
-                  </span>
+                  </div>
+                  <span>عربة التسوق</span>
                 </Link>
               </div>
             </SheetContent>
@@ -342,14 +348,58 @@ export default function NavBarLogin() {
 
       {/* 5. حقل البحث للشاشات الصغيرة (الموبايل) */}
       <div className="mt-2.5 md:hidden relative">
-        <input
-          type="text"
-          value={searchWord}
-          onChange={onChange}
-          placeholder="ما الذي تبحث عنه؟"
-          className="w-full bg-white text-slate-900 text-xs py-2 px-4 pr-9 rounded-md focus:outline-none shadow-xs"
-        />
-        <Search className="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <form onSubmit={submitSearch}>
+          <input
+            type="search"
+            enterKeyHint="search"
+            value={searchWord}
+            onChange={onChange}
+            onFocus={() => {
+              if (searchWord.trim() !== "") setIsDropdownOpen(true);
+            }}
+            placeholder="ما الذي تبحث عنه؟"
+            className="w-full bg-white text-slate-900 text-xs py-2 px-4 pr-9 rounded-md focus:outline-none shadow-xs"
+          />
+          <button
+            type="submit"
+            aria-label="بحث"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+        </form>
+
+        {isDropdownOpen && filteredProducts.length > 0 && (
+          <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-md shadow-lg border border-slate-200 overflow-hidden z-50">
+            {filteredProducts.map((product) => (
+              <button
+                type="button"
+                key={product._id}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  setIsDropdownOpen(false);
+                  setSearchWord("");
+                  navigate(`/products/${product._id}`);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 text-right hover:bg-slate-100 transition-colors border-b border-slate-100 last:border-b-0"
+              >
+                <img
+                  src={product.coverImage}
+                  alt={product.title}
+                  className="w-11 h-10 object-contain rounded-md border border-slate-200 bg-slate-50 shrink-0"
+                />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-xs font-semibold text-slate-800 truncate">
+                    {product.title}
+                  </span>
+                  <span className="block text-[10px] text-primary font-bold mt-0.5">
+                    {product.price} جنيه
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </nav>
   );
