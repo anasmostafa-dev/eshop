@@ -63,8 +63,8 @@ const ProductModalHook = ({ initialData, isOpen, onClose }) => {
   const brandsData = useSelector((state) => state.allBrand.brand?.data);
 
   useEffect(() => {
-    dispatch(getAllCategory());
-    dispatch(getAllBrand());
+    dispatch(getAllCategory(1000));
+    dispatch(getAllBrand(1000));
   }, [dispatch]);
 
   useEffect(() => {

@@ -47,7 +47,7 @@ const AdminMainCategoriesHook = () => {
         (async () => {
           await dispatch(deleteCategory(categoryId));
           await Promise.all([
-            dispatch(getAllCategory(1000, targetPage, searchQuery)),
+            dispatch(getAllCategory(12, targetPage, searchQuery)),
             dispatch(getCategoriesStats()),
           ]);
         })(),
@@ -63,7 +63,7 @@ const AdminMainCategoriesHook = () => {
   };
 
   useEffect(() => {
-    dispatch(getAllCategory(1000, page, searchQuery));
+    dispatch(getAllCategory(12, page, searchQuery));
   }, [dispatch, page, searchQuery]);
 
   return [
