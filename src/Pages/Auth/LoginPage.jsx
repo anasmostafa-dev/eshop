@@ -66,21 +66,27 @@ export default function LoginPage() {
         const currentToastId = toastIdRef.current;
         toastIdRef.current = null;
         setIsSubmitted(false);
+
         if (currentToastId) {
           toast.dismiss(currentToastId);
         }
+        toast.success("تم تسجيل الدخول بنجاح");
+
         navigate("/", { replace: true });
         dispatch(resetLoginUser());
         dispatch(getLoggedUser());
       } else {
         const serverMsg =
           loginRes?.message || "البريد الإلكتروني أو كلمة المرور غير صحيحة";
-        setErrorMsg(serverMsg);
-        toast.error(serverMsg, {
-          id: toastIdRef.current ?? undefined,
-        });
+        const currentToastId = toastIdRef.current;
         toastIdRef.current = null;
         setIsSubmitted(false);
+
+        if (currentToastId) {
+          toast.dismiss(currentToastId);
+        }
+        toast.error(serverMsg);
+        setErrorMsg(serverMsg);
         dispatch(resetLoginUser());
       }
     };
