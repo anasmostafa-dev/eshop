@@ -63,14 +63,15 @@ export default function LoginPage() {
       const isSuccess = loginRes?.status === "success";
 
       if (isSuccess) {
-        toast.success("تم تسجيل الدخول بنجاح", {
-          id: toastIdRef.current ?? undefined,
-        });
+        const currentToastId = toastIdRef.current;
         toastIdRef.current = null;
         setIsSubmitted(false);
-        await dispatch(getLoggedUser());
+        if (currentToastId) {
+          toast.dismiss(currentToastId);
+        }
+        navigate("/", { replace: true });
         dispatch(resetLoginUser());
-        navigate("/");
+        dispatch(getLoggedUser());
       } else {
         const serverMsg =
           loginRes?.message || "البريد الإلكتروني أو كلمة المرور غير صحيحة";
