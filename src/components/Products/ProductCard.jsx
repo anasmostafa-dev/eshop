@@ -135,7 +135,10 @@ const ProductCard = ({ product }) => {
 
             {/* نقاط الألوان */}
             {colors.length > 0 && (
-              <div className="flex items-center gap-1" title="الألوان المتاحة">
+              <div
+                className="flex items-center gap-1 overflow-hidden"
+                title="الألوان المتاحة"
+              >
                 {colors.slice(0, 4).map((color, idx) => (
                   <span
                     key={`${color}-${idx}`}
