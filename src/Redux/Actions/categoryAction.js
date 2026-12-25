@@ -27,12 +27,13 @@ export const getAllCategory =
       dispatch({
         type: GET_ALL_CATEGORY,
         payload: res,
-        loading: true,
+        loading: false,
       });
     } catch (err) {
       dispatch({
         type: GET_ERROR,
-        payload: "ERROR" + err,
+        payload: err?.response?.data || err?.message || String(err),
+        loading: false,
       });
     }
   };
@@ -45,7 +46,7 @@ export const createCategory = (formData) => async (dispatch) => {
     dispatch({
       type: CREATE_CATEGORY,
       payload: res,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     dispatch({
@@ -63,7 +64,7 @@ export const updateCategory = (formData, id) => async (dispatch) => {
     dispatch({
       type: UPDATE_CATEGORY,
       payload: res,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     dispatch({
@@ -82,7 +83,7 @@ export const deleteCategory = (id) => async (dispatch) => {
     dispatch({
       type: DELETE_CATEGORY,
       payload: id,
-      loading: true,
+      loading: false,
     });
   } catch (err) {
     dispatch({

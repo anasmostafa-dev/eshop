@@ -63,15 +63,19 @@ const ProductModalHook = ({ initialData, isOpen, onClose }) => {
   const brandsData = useSelector((state) => state.allBrand.brand?.data);
 
   useEffect(() => {
-    dispatch(getAllCategory(1000));
-    dispatch(getAllBrand(1000));
-  }, [dispatch]);
+    if (!isOpen) return;
+    if (!categoriesData?.length) {
+      dispatch(getAllCategory(1000));
+    }
+    if (!brandsData?.length) {
+      dispatch(getAllBrand(1000));
+    }
+  }, [isOpen, categoriesData?.length, brandsData?.length, dispatch]);
 
   useEffect(() => {
-    if (formData.category) {
-      dispatch(getSubCategoriesOnCategory(formData.category));
-    }
-  }, [formData.category, dispatch]);
+    if (!isOpen || !formData.category) return;
+    dispatch(getSubCategoriesOnCategory(formData.category));
+  }, [isOpen, formData.category, dispatch]);
 
   const subcategoriesList = subCategoryState?.data || [];
 
